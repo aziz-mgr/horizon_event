@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{# Delete confirmation page. Expected context: event (Event). #}
+
+{% block title %}Delete {{ event.title }} | HORIZON Events{% endblock %}
+
+{% block content %}
+<section class="page-content page-content-top">
+  <div class="container">
+    <div class="confirm-card">
+      <div class="confirm-icon" aria-hidden="true">!</div>
+      <h1>Delete this event?</h1>
+      <p>This action cannot be undone. The event will be removed from the calendar.</p>
+
+      <div class="confirm-event">
+        <strong>{{ event.title }}</strong>
+        <span>{{ event.category }} &middot; {{ event.event_date|date:"F j, Y" }} &middot; {{ event.location }}</span>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="confirm-actions">
+          <button type="submit" class="btn btn-danger">Yes, delete event</button>
+          <a class="btn btn-outline" href="{% url 'event_detail' event.id %}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

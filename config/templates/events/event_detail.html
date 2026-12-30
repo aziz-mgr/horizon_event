@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{# Event details page. Expected context: event (Event), today (date). #}
+
+{% block title %}{{ event.title }} | HORIZON Events{% endblock %}
+
+{% block content %}
+<section class="page-content page-content-top">
+  <div class="container">
+    <a class="back-link" href="{% url 'event_list' %}">&larr; Back to all events</a>
+
+    <article class="detail-card">
+      <div class="detail-poster">
+        {% if event.poster %}
+          <img src="{{ event.poster.url }}" alt="Poster for {{ event.title }}">
+        {% else %}
+          <img src="{% static 'images/default_poster.jpg' %}" alt="Default HORIZON Events poster">
+        {% endif %}
+      </div>
+
+      <div class="detail-info">
+        <div class="detail-top">
+          <span class="event-category">{{ event.category }}</span>
+          {% if event.event_date >= today %}
+            <span class="badge badge-upcoming">Upcoming</span>
+          {% else %}
+            <span class="badge badge-finished">Finished</span>
+          {% endif %}
+        </div>
+
+        <h1 class="detail-title">{{ event.title }}</h1>
+
+        <dl class="detail-facts">
+          <div class="fact">
+            <dt class="fact-label">Date</dt>
+            <dd class="fact-value">{{ event.event_date|date:"l, F j, Y" }}</dd>
+          </div>
+          <div class="fact">
+            <dt class="fact-label">Location</dt>
+            <dd class="fact-value">{{ event.location }}</dd>
+          </div>
+          <div class="fact">
+            <dt class="fact-label">Organizer</dt>
+            <dd class="fact-value">{{ event.organizer }}</dd>
+          </div>
+          <div class="fact">
+            <dt class="fact-label">Capacity</dt>
+            <dd class="fact-value">{{ event.capacity }} seats</dd>
+          </div>
+        </dl>
+
+        <div class="detail-description">
+          <h2>About this event</h2>
+          {{ event.description|linebreaks }}
+        </div>
+
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="{% url 'edit_event' event.id %}">Edit Event</a>
+          <a class="btn btn-outline-danger" href="{% url 'delete_event' event.id %}">Delete Event</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{# Homepage. Expected context: total_events, upcoming_events, past_events (integers). #}
+
+{% block title %}Welcome to HORIZON Events{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <h1>Welcome to HORIZON Events</h1>
+    <p class="hero-lead">Ready to see what is happening at HORIZON?</p>
+    <p class="hero-text">
+      From conferences and workshops to competitions and training sessions,
+      HORIZON Events brings the whole campus calendar together in one place.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-yellow btn-lg" href="{% url 'add_event' %}">Add Event</a>
+      <a class="btn btn-outline-light btn-lg" href="{% url 'event_list' %}">View All Events</a>
+    </div>
+    <div class="hero-rule" aria-hidden="true"></div>
+    <p class="hero-categories">Conferences, workshops, seminars, competitions and training sessions</p>
+  </div>
+</section>
+
+<section class="stats-section" aria-label="Event statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card stat-total">
+        <span class="stat-number">{{ total_events }}</span>
+        <span class="stat-label">Total events</span>
+      </div>
+      <div class="stat-card stat-upcoming">
+        <span class="stat-number">{{ upcoming_events }}</span>
+        <span class="stat-label">Upcoming events</span>
+      </div>
+      <div class="stat-card stat-past">
+        <span class="stat-number">{{ past_events }}</span>
+        <span class="stat-label">Past events</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Browse by category</h2>
+      <p>Every event on HORIZON Events falls into one of these five categories.</p>
+    </div>
+
+    <div class="category-grid">
+      <article class="category-card">
+        <h3>Conference</h3>
+        <p>Talks and keynotes from guest speakers, teachers and researchers.</p>
+      </article>
+      <article class="category-card">
+        <h3>Workshop</h3>
+        <p>Hands-on sessions where you build and practise new skills.</p>
+      </article>
+      <article class="category-card">
+        <h3>Seminar</h3>
+        <p>Focused discussions on topics in digital technologies.</p>
+      </article>
+      <article class="category-card">
+        <h3>Competition</h3>
+        <p>Hackathons and challenges that put your skills to the test.</p>
+      </article>
+      <article class="category-card">
+        <h3>Training</h3>
+        <p>Practical sessions to level up your tools and methods.</p>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}

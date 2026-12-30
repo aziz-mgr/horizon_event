@@ -1,0 +1,72 @@
+[
+  {
+    "model": "events.event",
+    "pk": 1,
+    "fields": {
+      "title": "AI and Data Science Student Conference",
+      "category": "Conference",
+      "organizer": "Department of Computer Science",
+      "location": "Main Auditorium, HORIZON Campus",
+      "event_date": "2027-01-22",
+      "capacity": 250,
+      "description": "A full day of talks and demos on artificial intelligence, data engineering and machine learning.\n\nHORIZON students present their semester projects, and engineers from local tech companies share how these tools are used in real products. Open to all students and staff; no prior experience needed to attend the talks.",
+      "poster": "posters/ai_conference.jpg"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 2,
+    "fields": {
+      "title": "Django Web Development Workshop",
+      "category": "Workshop",
+      "organizer": "HORIZON Coding Club",
+      "location": "Computer Lab 3, Building B",
+      "event_date": "2027-02-06",
+      "capacity": 40,
+      "description": "A hands-on workshop where you build a complete web application with Django, from models and views to templates and forms.\n\nBring your laptop. We will start from the basics and finish with a working project you can keep.",
+      "poster": "posters/django_workshop.jpg"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 3,
+    "fields": {
+      "title": "Cybersecurity Awareness Seminar",
+      "category": "Seminar",
+      "organizer": "Mr. Karim Ben Salah",
+      "location": "Room 204, Building A",
+      "event_date": "2026-12-29",
+      "capacity": 120,
+      "description": "A practical seminar on passwords, phishing and protecting your accounts, with real examples and simple habits that keep your data safe.\n\nTopics include two-factor authentication, safe browsing and what to do if an account is compromised.",
+      "poster": "posters/cyber_seminar.jpg"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 4,
+    "fields": {
+      "title": "National Coding Challenge",
+      "category": "Competition",
+      "organizer": "HORIZON School of Digital Technologies",
+      "location": "Innovation Hall",
+      "event_date": "2026-11-14",
+      "capacity": 80,
+      "description": "Teams of three solved algorithm and web development challenges during a full day of competition.\n\nCongratulations to all participants, and thank you to the teachers and student volunteers who made the day possible.",
+      "poster": "posters/coding_challenge.jpg"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 5,
+    "fields": {
+      "title": "Git and GitHub Training Session",
+      "category": "Training",
+      "organizer": "Dr. AZIZ MGARRECH",
+      "location": "SALLE 21",
+      "event_date": "2026-10-02",
+      "capacity": 35,
+      "description": "A hands-on training session covering branches, pull requests and team workflows with Git and GitHub.\n\nParticipants practised creating repositories, resolving conflicts and reviewing each other's code.",
+      "poster": ""
+    }
+  }
+]

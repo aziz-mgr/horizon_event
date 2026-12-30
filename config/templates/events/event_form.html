@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{# Shared add/edit form page. Expected context: form (EventForm, bound or unbound). #}
+
+{% block title %}{% if form.instance.pk %}Edit Event{% else %}Add Event{% endif %} | HORIZON Events{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    {% if form.instance.pk %}
+      <h1>Edit Event</h1>
+      <p>Update the details below and save your changes.</p>
+    {% else %}
+      <h1>Add Event</h1>
+      <p>Fill in the details below to add a new event to the calendar.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="page-content">
+  <div class="container">
+    <div class="form-card">
+      {% if form.non_field_errors %}
+        <div class="form-alert" role="alert">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-grid">
+          <div class="form-field full">
+            <label class="form-label" for="{{ form.title.id_for_label }}">Event title</label>
+            {{ form.title }}
+            {% for error in form.title.errors %}
+              <span class="field-error">{{ error }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="{{ form.category.id_for_label }}">Category</label>
+            {{ form.category }}
+            <span class="form-help">For example: Conference, Workshop, Seminar, Competition or Training.</span>
+            {% for error in form.category.errors %}
+              <span class="field-error">{{ error }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="{{ form.organizer.id_for_label }}">Organizer</label>
+            {{ form.organizer }}
+            {% for error in form.organizer.errors %}
+              <span class="field-error">{{ error }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="form-field full">
+            <label class="form-label" for="{{ form.location.id_for_label }}">Location</label>
+            {{ form.location }}
+            {% for error in form.location.errors %}
+              <span class="field-error">{{ error }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="{{ form.event_date.id_for_label }}">Event date</label>
+            {{ form.event_date }}
+            {% for error in form.event_date.errors %}
+              <span class="field-error">{{ error }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="{{ form.capacity.id_for_label }}">Capacity</label>
+            {{ form.capacity }}
+            <span class="form-help">Number of people who can attend. Must be greater than zero.</span>
+            {% for error in form.capacity.errors %}
+              <span class="field-error">{{ error }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="form-field full">
+            <label class="form-label" for="{{ form.description.id_for_label }}">Description</label>
+            {{ form.description }}
+            {% for error in form.description.errors %}
+              <span class="field-error">{{ error }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="form-field full poster-field">
+            <label class="form-label" for="{{ form.poster.id_for_label }}">Poster</label>
+            {{ form.poster }}
+            <span class="form-help">Optional. Upload an image to use as the event poster.</span>
+            {% for error in form.poster.errors %}
+              <span class="field-error">{{ error }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            {% if form.instance.pk %}Save Changes{% else %}Add Event{% endif %}
+          </button>
+          <a class="btn btn-outline" href="{% if form.instance.pk %}{% url 'event_detail' form.instance.pk %}{% else %}{% url 'event_list' %}{% endif %}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

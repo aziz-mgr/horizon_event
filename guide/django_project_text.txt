@@ -1,0 +1,92 @@
+HORIZON School of Digital Technologies · DS Mini-Project Django Page 1
+Event Management System
+1. Project context
+HORIZON School wishes to develop a web application to manage academic and
+extracurricular events, such as conferences, workshops, seminars, competitions and training
+sessions. The application must allow users to create, consult, modify and delete events, view
+event details and upload posters. Apply the knowledge acquired during LAB1, LAB2 and LAB3.
+2. Project objectives
+• Create and configure a Django project.
+• Develop dynamic HTML and CSS interfaces using views, URLs and templates.
+• Connect Django to MySQL, create models and apply migrations.
+• Create and process Django forms and implement CRUD operations.
+• Use template loops and conditions; upload and display images.
+3. Functional requirements
+PART 1 Project creation and configuration
+Create a project named event_project containing a virtual environment (.venv), a
+configuration folder (config), an application (events) and a functional development server.
+Register the application in the project configuration.
+PART 2 Homepage and dashboard
+Create the homepage at /. Include the title “Welcome to HORIZON Events”, a short
+description, an event banner or image, a navigation menu and an Add Event button. Display
+dynamic statistics: total events, upcoming events and past events. The navigation menu must
+link to Dashboard, All Events, Upcoming Events and Add Event. Use consistent HTML and CSS
+styling.
+HORIZON School of Digital Technologies · DS Mini-Project Django Page 2
+PART 3 Database configuration
+• Create events_db using XAMPP and phpMyAdmin.
+• Install the necessary Python database connector.
+• Configure Django to communicate with MySQL.
+• Verify the connection and apply migrations.
+PART 4 Create the Event model
+Create the Event model inside the events application with the following attributes:
+Attribute Type Constraint
+id Integer Automatically generated primary key
+title String Required; max. 200 characters
+category String Required; max. 100 characters
+organizer String Required; max. 150 characters
+location String Required; max. 200 characters
+event_date Date Required
+capacity Positive integer Required; greater than zero
+description Text Required
+poster Uploaded image Optional
+Example categories: Conference, Workshop, Seminar, Competition and Training.
+• Define the model in models.py and provide a readable representation.
+• Generate and apply migrations; verify events_event in phpMyAdmin.
+• Register the model in Django Admin and create a superuser.
+PART 5 Add a new event
+Create /events/add/ with a ModelForm associated with Event. Display the form in an HTML
+template, process POST submissions, validate the data and reject capacities of zero or less.
+Save valid information in MySQL and display success or validation error messages.
+PART 6 Display events dynamically
+A. All Events : /events/
+Retrieve all events and display them in cards or a table. Show poster, title, category, date,
+location, capacity and status. Sort events by date. Use template conditions to display
+“Upcoming” in green for today or future dates and “Finished” in red for past dates.
+B. Upcoming Events : /events/upcoming/
+Display only events scheduled for today or later. If none exist, display “No upcoming events
+available”.
+C. Event Details : /events/details/<id>/
+HORIZON School of Digital Technologies · DS Mini-Project Django Page 3
+Provide a View Details button for each event. Display all information about the selected event,
+including its full description and poster.
+PART 7 Modify and delete events
+• Modify: prefill the form with the selected event’s current information. Save changes to
+the database and reflect them on the website.
+• Delete: show a confirmation page with the event title, confirmation and cancellation
+buttons. Delete only after a POST confirmation.
+PART 8 Upload event posters
+• Configure the media directory and accept images when creating or modifying events.
+• Store files in the media directory and their paths in the database.
+• Display posters in the list and details page; use a default image if no poster exists.
+PART 9 Design and code quality
+Provide a consistent, attractive design, functional navigation, readable text, appropriate
+colors, organized files, clear variable and function names and correctly indented code.
+4. Testing requirements
+Create at least five different events, including past and upcoming events. Verify dashboard
+counts, creation, invalid capacity rejection, dynamic listing, date filtering, details, modification,
+confirmed deletion, poster upload and Django Admin access.
+5. Deliverables
+A. Source code
+Submit a ZIP file containing the complete Django project, HTML templates, CSS, models, views,
+forms, URLs, migrations, static and media files, and requirements.txt. Do not include the .venv
+folder.
+B. Database
+Submit an SQL export of events_db.
+C. Project report
+Submit a PDF report containing:
+• Cover page with student information; introduction and objectives.
+• Project structure and explanation of the main commands.
+• Roles of the important Django files.
+• Screenshots of all interfaces, phpMyAdmin and the four CRUD operations.
+• Difficulties encountered, solutions and conclusion. Good luck!

@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}HORIZON Events{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto+Slab:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="{% url 'home' %}" aria-label="HORIZON University Events, home">
+        <span class="brand-name">HORIZON</span>
+        <span class="brand-sub">UNIVERSITY</span>
+      </a>
+
+      {% with current=request.resolver_match.url_name %}
+        <nav class="nav" aria-label="Main navigation">
+          <a class="nav-link{% if current == 'home' %} active{% endif %}" href="{% url 'home' %}"{% if current == 'home' %} aria-current="page"{% endif %}>Dashboard</a>
+          <a class="nav-link{% if current == 'event_list' or current == 'event_detail' %} active{% endif %}" href="{% url 'event_list' %}"{% if current == 'event_list' %} aria-current="page"{% endif %}>All Events</a>
+          <a class="nav-link{% if current == 'upcoming_events' %} active{% endif %}" href="{% url 'upcoming_events' %}"{% if current == 'upcoming_events' %} aria-current="page"{% endif %}>Upcoming Events</a>
+          <a class="btn btn-yellow btn-sm nav-cta" href="{% url 'add_event' %}">Add Event</a>
+        </nav>
+      {% endwith %}
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container messages">
+      {% for message in messages %}
+        <div class="message message-{{ message.tags|default:'info' }}" role="status">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main id="main-content" class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-sm" href="{% url 'home' %}" aria-label="HORIZON University Events, home">
+        <span class="brand-name">HORIZON</span>
+        <span class="brand-sub">UNIVERSITY</span>
+      </a>
+      <p class="footer-note">Event Management System for HORIZON School of Digital Technologies</p>
+      <p class="footer-note">&copy; {% now "Y" %} HORIZON University</p>
+    </div>
+  </footer>
+</body>
+</html>

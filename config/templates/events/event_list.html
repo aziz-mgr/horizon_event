@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{# All events page. Expected context: events (Event list sorted by date), today (date). #}
+
+{% block title %}All Events | HORIZON Events{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container page-header-row">
+    <div>
+      <h1>All Events</h1>
+      <p>Every event on the calendar, sorted by date.</p>
+    </div>
+    <span class="count-pill">{{ events|length }} event{{ events|length|pluralize }}</span>
+  </div>
+</section>
+
+<section class="page-content">
+  <div class="container">
+    {% if events %}
+      <div class="event-grid">
+        {% for event in events %}
+          {% include "events/event_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h2>No events yet</h2>
+        <p>Once an event is added, it will appear here with its poster, date and status.</p>
+        <a class="btn btn-primary" href="{% url 'add_event' %}">Add Event</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
